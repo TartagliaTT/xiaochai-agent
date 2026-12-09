@@ -1,0 +1,17 @@
+# 核心依赖（与 pyproject.toml 同步；推荐 pip install -e ".[dev,web,mcp,gemini]"）
+python-dotenv>=1.0.0
+PyYAML>=6.0
+rich>=13.7.0
+
+# LangChain / LangGraph 1.x
+langchain>=1.5,<2
+langchain-core>=1.8,<2
+langchain-openai>=1.8,<2
+langgraph>=1.2,<2
+langgraph-checkpoint-sqlite>=3.1,<4
+
+# 可选 extras（按需安装）：
+#   [dev]   pytest>=8.0  pytest-asyncio>=0.24
+#   [web]   fastapi>=0.124  uvicorn>=0.35
+#   [gemini] langchain-google-genai>=4.5,<5
+#   [mcp]   langchain-mcp-adapters>=0.3.2,<0.4

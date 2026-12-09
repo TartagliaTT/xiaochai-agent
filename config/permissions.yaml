@@ -1,0 +1,55 @@
+# Harness 权限策略：always（自动放行）/ ask（需用户确认）/ never（直接拦截）
+# 评估顺序：参数规则 → 会话 allowlist → 工具级 → MCP server 级 → 默认
+default_tier: ask
+
+tools:
+  demo_calculator: always
+  read_file: always
+  list_dir: always
+  glob_files: always
+  grep: always
+  write_file: ask
+  edit_file: ask
+  run_shell: ask
+  # 小柴账本：查询类自动放行，写操作保留用户确认
+  add_transaction: ask
+  query_transactions: always
+  get_finance_summary: always
+  get_spending_insights: always
+  get_financial_advice: always
+  recognize_receipt: always
+  update_transaction: ask
+  delete_transaction: ask
+  # 预算：查询自动放行，设置/删除需用户确认
+  get_budget_status: always
+  set_budget: ask
+  delete_budget: ask
+  # 储蓄计划：查询与建议自动放行，写操作需用户确认
+  list_savings_goals: always
+  get_savings_advice: always
+  create_savings_goal: ask
+  add_savings_deposit: ask
+  delete_savings_goal: ask
+  get_refund_detail: always
+  match_refund: always
+  # 人生选择模拟：查询与只读计算自动放行，保存财务资料需用户确认
+  get_financial_profile: always
+  save_financial_profile: ask
+  simulate_decision: always
+
+# 参数模式规则：对指定参数（arg）或整个 args JSON 做正则匹配，命中即生效
+rules:
+  - tool: run_shell
+    pattern: 'rm\s+-rf|sudo\s|mkfs|shutdown|reboot|:\(\)\{'
+    action: never
+    reason: 危险命令
+
+# MCP 工具默认 ask；可按 server 覆盖（工具名前缀 = server 名）
+mcp:
+  default_tier: ask
+  servers: {}
+
+# 路径护栏额外根目录（默认：写仅限 sandbox/{task_id}，读限项目根）
+path_scope:
+  write_roots: []
+  read_roots: []
